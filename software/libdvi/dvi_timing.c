@@ -81,6 +81,25 @@ const struct dvi_timing __dvi_const(dvi_timing_800x480p_60hz) = {
 	.bit_clk_khz     = 295200
 };
 
+// 800x480p 60 Hz exactly: the mode above runs at 59.52 Hz, which a display
+// holding its panel at 60 Hz shows as a jerk every 2 seconds or so. 8 fewer
+// pixels of back porch make 984 x 500 at the same clock, 295 MHz bit clock
+const struct dvi_timing __dvi_const(dvi_timing_800x480p_60hz_exact) = {
+	.h_sync_polarity = false,
+	.h_front_porch   = 24,
+	.h_sync_width    = 72,
+	.h_back_porch    = 88,
+	.h_active_pixels = 800,
+
+	.v_sync_polarity = true,
+	.v_front_porch   = 3,
+	.v_sync_width    = 10,
+	.v_back_porch    = 7,
+	.v_active_lines  = 480,
+
+	.bit_clk_khz     = 295200
+};
+
 // SVGA reduced blanking (355 MHz bit clock) -- valid CVT mode, less common
 // than fully-blanked SVGA, but doesn't require such a high system clock
 const struct dvi_timing __dvi_const(dvi_timing_800x600p_reduced_60hz) = {
